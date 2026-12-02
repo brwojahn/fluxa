@@ -1,5 +1,17 @@
 # Fluxa
 
+## Início rápido para demonstração local
+
+O modo local usa SQLite (incluído no Node.js 22.5+) e cria `backend/data/fluxa.sqlite` com dados fictícios na primeira execução. Não é necessário instalar MySQL nem executar os arquivos SQL.
+
+1. Abra um terminal no VS Code e execute `cd backend`.
+2. Execute `npm start`.
+3. Abra `http://localhost:3000` no navegador e crie a primeira conta. Os fornecedores, clientes, amostras e um envio de demonstração já estarão disponíveis.
+
+O banco SQLite fica em `backend/data/fluxa.sqlite` e persiste entre execuções. Para começar de novo, pare o servidor e exclua esse arquivo. O banco não é enviado ao Git.
+
+Para usar um MySQL existente, defina `DB_DRIVER=mysql` no `backend/.env` e configure as credenciais indicadas no restante deste guia.
+
 Sistema web para organizar e rastrear amostras comerciais de café verde. O sistema reúne recebimentos, inventário e envios, substituindo controles dispersos em planilhas.
 
 ## Tecnologias

@@ -1,6 +1,7 @@
 require('./utils/env');
 
 const express = require('express');
+const path = require('node:path');
 const { testarConexao } = require('./database/conexao');
 const corsMiddleware = require('./middleware/corsMiddleware');
 const amostrasRoutes = require('./routes/amostrasRoutes');
@@ -38,6 +39,9 @@ app.use('/api/clientes', clientesRoutes);
 app.use('/api/amostras', amostrasRoutes);
 app.use('/api/envios', enviosRoutes);
 app.use('/api/indicadores', indicadoresRoutes);
+
+// The built-in SQLite demo runs the UI and API together for quick local use.
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 app.use((req, res) => {
   res.status(404).json({ status: 'error', message: 'Rota não encontrada.' });
